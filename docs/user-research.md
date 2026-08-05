@@ -1,158 +1,384 @@
-# NeuroOrbit AI — User Research
+# NeuroOrbit AI — User Research Synthesis and MVP Decision
 
-## Participant A  
-**Anonymous ID:** Participant A  
-**Date:** August 2, 2026  
-**Method:** Volunteer survey (form response)  
+## 1. Research objective
 
-**Context**  
-- Student level: University  
-- Relevant learning contexts: Staying focused on a task, managing several instructions at once, remembering information  
+The purpose of this research was to understand what makes educational assignments difficult to begin or complete for neurodivergent learners.
 
-### Problems Identified  
+The team did not begin by presenting the NeuroOrbit AI solution. Participants were asked about their actual experiences with difficult assignments, long instructions, task initiation, focus, and organization.
 
-**Problem 1**  
-*Think of a recent task that was hard for you to start. What happened?*  
-I put it off a lot and ended up doing it at the last minute.
-
-**Problem 2**  
-*Which part of the task was the hardest?*  
-Knowing what to do first, breaking the task into smaller steps, and staying focused.
-
-**Problem 3**  
-*When a task contains many instructions, what usually happens?*  
-It can be overwhelming.
-
-### User Preferences  
-- Information presented in small sections  
-- Visual explanations  
-
-### Direct User Feedback  
-Prefers shorter explanations, visual explanations, examples, and checklists.  
-
-What makes a website or educational app distracting or hard to use: too much visual noise. It’s better when things are represented simply.
-
-### Design Implications  
-- Shorter explanations, visual explanations, examples, and checklists  
-- Avoid: too much text, too many buttons, too many colors, cluttered layouts, text that is too small, inadequate spacing, and complicated navigation  
-- Avoid being only text without proper illustration  
-- Include more examples, visual explanations, and the ability to ask the AI to simplify one part without changing the whole task  
+The responses are being used anonymously to determine which problem NeuroOrbit AI should prioritize during the IncludAI Hackathon.
 
 ---
 
-## Participant B  
-**Anonymous ID:** Participant B  
-**Date:** August 2, 2026  
-**Method:** Volunteer survey (form response)  
+# 2. Participant insights
 
-**Context**  
-- Student level: University  
-- Relevant learning contexts: Starting a large or difficult task, understanding long or information-heavy instructions, breaking a task into smaller steps, staying focused, understanding what the professor or task expects, managing several instructions at once, following multi-step activities, understanding new or abstract concepts, reading large amounts of text, remembering information, organizing schoolwork or study tasks, estimating how long a task will take  
+## Participant A
 
-### Problems Identified  
+### Main difficulties
 
-**Problem 1**  
-*Think of a recent task that was hard for you to start. What happened?*  
-It was a summary of an area I had no knowledge of. I studied step by step with Claude and ChatGPT, then made a diagnosis and possible recommendations.
+* Delaying the start of an assignment.
+* Not knowing what to do first.
+* Breaking a task into smaller steps.
+* Staying focused.
+* Feeling overwhelmed by many instructions.
 
-**Problem 2**  
-*Which part of the task was the hardest?*  
-Understanding the instructions, knowing what to do first, breaking the task into smaller steps, understanding the learning material, handling too much information at once, staying focused, organizing my work, estimating how long it would take, and knowing when I was done.
+### Evidence
 
-**Problem 3**  
-*When a task contains many instructions, what usually happens?*  
-The idea gets lost.
+The participant explained that they often postponed difficult assignments and completed them at the last minute.
 
-### User Preferences  
-- Information presented in small sections or as a single text  
-- Reading, listening, visual explanations, examples, step-by-step instructions, or a combination of formats  
+They identified the hardest parts as:
 
-### Direct User Feedback  
-Prefers shorter explanations, written explanations, checklists, time estimates, flowcharts, and images.  
+* Knowing what to do first.
+* Breaking the task into smaller steps.
+* Staying focused.
 
-What makes a website or educational app distracting or hard to use: the content itself.
+They also said that assignments with many instructions can feel overwhelming.
 
-### Design Implications  
-- Shorter explanations, visual explanations, examples, and checklists  
-- Avoid: too much text, too many buttons, too many colors, and animations  
-- Include flowcharts and images  
+### Design implication
+
+NeuroOrbit AI should help the learner begin the assignment by:
+
+1. Identifying the assignment objective.
+2. Showing one clear first action.
+3. Dividing the task into smaller steps.
+4. Presenting only a manageable amount of information at one time.
 
 ---
 
-## Participant C  
-**Anonymous ID:** Participant C  
-**Date:** August 2, 2026  
-**Method:** Volunteer survey (form response)  
+## Participant B
 
-**Context**  
-- Student level: University  
-- Relevant learning contexts: Understanding long or information-heavy instructions, managing several instructions at once, understanding new or abstract concepts, reading large amounts of text, remembering information  
+### Main difficulties
 
-### Problems Identified  
+* Understanding unfamiliar material.
+* Understanding instructions.
+* Knowing what to do first.
+* Breaking the task into smaller steps.
+* Managing too much information.
+* Staying focused.
+* Organizing work.
+* Estimating time.
+* Knowing when the task is complete.
 
-**Problem 1**  
-*Think of a recent task that was hard for you to start. What happened?*  
-*(No response provided)*
+### Evidence
 
-**Problem 2**  
-*Which part of the task was the hardest?*  
-Understanding the instructions and understanding the learning material.
+The participant described receiving a task in an unfamiliar area. Before producing the final analysis and recommendations, they studied the subject step by step using Claude and ChatGPT.
 
-**Problem 3**  
-*When a task contains many instructions, what usually happens?*  
-*(No response provided)*
+They selected several difficulties, including instruction comprehension, task initiation, task breakdown, information overload, focus, organization, time estimation, and completion awareness.
 
-### User Preferences  
-- Visual explanations, a combination of formats, or depending on the subject  
-- Help organizing work  
+They explained that when instructions contain too much information, the main idea can become lost.
 
-### Direct User Feedback  
-Prefers visual explanations, examples, reading aloud or audio, written explanations, and diagrams or concept maps.  
+### Design implication
 
-What makes a website or educational app distracting or hard to use: too much visual noise. It’s better when things are represented simply.
+NeuroOrbit AI should restructure dense or unfamiliar assignments into:
 
-### Design Implications  
-- Visual explanations, examples, reading aloud or audio, written explanations, and diagrams or concept maps  
-- Avoid: too much text, too many buttons, too many colors, animations, cluttered layouts, inadequate spacing, and unexpected changes on screen  
-- Prefer an interface with few distractions  
+1. A clear objective.
+2. A simplified explanation of what the assignment requires.
+3. A specific first action.
+4. Ordered and manageable steps.
+5. A clear indication of when the task is complete.
+
+Time estimates may be useful, but they should not be the primary MVP function.
 
 ---
 
-## Participant D  
-**Anonymous ID:** Participant D  
-**Date:** August 3, 2026  
-**Method:** Volunteer survey (form response)  
+## Participant C
 
-**Context**  
-- Student level: University  
-- Relevant learning contexts: Starting a large or difficult task, breaking a task into smaller steps, managing several instructions at once, understanding new or abstract concepts  
+### Main difficulties
 
-### Problems Identified  
+* Understanding the instructions.
+* Understanding the learning material.
 
-**Problem 1**  
-*Think of a recent task that was hard for you to start. What happened?*  
-I didn’t even feel like doing it because of how long it was.
+### Evidence
 
-**Problem 2**  
-*Which part of the task was the hardest?*  
-Handling too much information at once and staying focused.
+The participant identified instruction comprehension and material comprehension as the hardest parts of an assignment.
 
-**Problem 3**  
-*When a task contains many instructions, what usually happens?*  
-I feel lazy about it.
+The participant did not provide responses about starting a recent assignment or handling many instructions.
 
-### User Preferences  
-- Information presented in small sections  
-- Reading, visual explanations, and examples  
-- Being given examples  
+### Design implication
 
-### Direct User Feedback  
-Prefers shorter explanations, examples, written explanations, and the ability to choose how the information is presented.  
+NeuroOrbit AI should not only divide a task into steps. It should also clearly explain:
 
-What makes a website or educational app distracting or hard to use: when the interface is not organized, or when it’s too simple in its design. If it’s not aesthetically pleasing, it’s easy to get lost or lose interest in using it.
+* What the assignment is asking.
+* What the expected result is.
+* What important information the learner needs to understand before starting.
 
-### Design Implications  
-- Shorter explanations, examples, written explanations, and the ability to choose how information is presented  
-- Avoid: too much text, too many buttons, too many colors, cluttered layouts, text that is too small, inadequate spacing, and complicated navigation  
-- Avoid giving solutions or examples without explanation, or giving explanations that are too long and redundant  
-- Prefer fewer words, more examples, and the ability to ask the AI to simplify one part without changing the whole task
+Because some responses were not provided, no additional conclusions should be assumed for this participant.
+
+---
+
+## Participant D
+
+### Main difficulties
+
+* Avoiding an assignment because it appears too long.
+* Managing too much information at once.
+* Staying focused.
+
+### Evidence
+
+The participant said they did not feel motivated to begin because the assignment was very long.
+
+They identified too much information and difficulty focusing as the hardest parts.
+
+When an assignment contains many instructions, the length can create avoidance before the learner begins.
+
+### Design implication
+
+NeuroOrbit AI should reduce the initial appearance of complexity by:
+
+1. Presenting a short overview.
+2. Showing only the first necessary action.
+3. Dividing long instructions into smaller sections.
+4. Using a simple and low-distraction presentation.
+
+---
+
+# 3. Repeated patterns across participants
+
+The responses show several repeated problems.
+
+## Pattern 1 — Cognitive overload
+
+Participants A, B, and D described being overwhelmed by long instructions, excessive information, or the apparent length of an assignment.
+
+This is one of the strongest patterns in the current research.
+
+## Pattern 2 — Difficulty starting
+
+Participants A and B specifically identified difficulty knowing what to do first.
+
+Participants A and D also described postponing or avoiding assignments.
+
+This suggests that task initiation is not an isolated problem. It is often connected to the assignment appearing unclear, long, or overwhelming.
+
+## Pattern 3 — Difficulty breaking tasks into steps
+
+Participants A and B identified task breakdown as a major difficulty.
+
+A single large assignment may feel less manageable when the learner cannot identify its smaller components.
+
+## Pattern 4 — Difficulty maintaining focus
+
+Participants A, B, and D identified staying focused as a difficulty.
+
+NeuroOrbit AI cannot completely solve attention or concentration challenges. However, it can reduce avoidable cognitive load by presenting fewer instructions at one time and establishing a predictable sequence.
+
+## Pattern 5 — Difficulty understanding instructions
+
+Participants B and C identified problems understanding instructions or learning material.
+
+This means the product should clarify the assignment before generating steps. Breaking misunderstood instructions into steps would not solve the underlying problem.
+
+---
+
+# 4. Main research conclusion
+
+The strongest combined problem is not only task initiation, visual learning, vocabulary, focus, or time estimation.
+
+The central problem is:
+
+> When an assignment is long, dense, unfamiliar, or contains many instructions, the learner may become overwhelmed, lose the main idea, and struggle to identify what to do first.
+
+This can lead to:
+
+* Delaying the assignment.
+* Avoiding the assignment.
+* Losing focus.
+* Misunderstanding the instructions.
+* Difficulty organizing the work.
+* Uncertainty about when the task is complete.
+
+---
+
+# 5. Frozen problem statement
+
+> Neurodivergent learners may struggle to begin long, dense, or unfamiliar assignments because the objective, first action, and sequence of steps are not immediately clear.
+
+NeuroOrbit AI will focus on reducing this initial cognitive overload.
+
+---
+
+# 6. User need statement
+
+> When I receive a long or confusing assignment, I need help understanding what it requires and identifying one clear first action so that I can begin without feeling overwhelmed.
+
+---
+
+# 7. Frozen MVP focus
+
+The NeuroOrbit AI MVP will transform a difficult assignment into a clear and manageable Mission Path.
+
+The primary flow will be:
+
+```text
+Assignment text
+      ↓
+Identify what the assignment requires
+      ↓
+Extract the main objective
+      ↓
+Show one clear first action
+      ↓
+Break the assignment into manageable steps
+      ↓
+Show completion criteria
+      ↓
+Help the learner begin
+```
+
+The MVP should primarily solve:
+
+1. Understanding what the assignment requires.
+2. Knowing what to do first.
+3. Breaking the assignment into manageable steps.
+4. Reducing the amount of information shown at one time.
+5. Knowing when the task is complete.
+
+---
+
+# 8. MVP features
+
+## P0 — Required for the hackathon MVP
+
+### Assignment input
+
+The student pastes assignment instructions or educational text.
+
+### Clear objective
+
+The system explains the main result the student is expected to produce.
+
+### Simplified assignment requirements
+
+The system restructures dense instructions into shorter and clearer sections without removing essential requirements.
+
+### First action
+
+The system provides one specific and immediately actionable first step.
+
+The first action must be smaller and more specific than the complete assignment.
+
+### Manageable steps
+
+The system divides the assignment into an ordered sequence of smaller actions.
+
+### Completion checklist
+
+The system shows how the learner can determine whether the assignment is complete.
+
+### Refinement actions
+
+The learner can request:
+
+* Make the first step smaller.
+* Use fewer words.
+* Show an example.
+* Explain this differently.
+
+---
+
+## P1 — Add only after P0 works
+
+* Basic time estimates.
+* More examples.
+* Adjustable amount of detail.
+* Visual hierarchy improvements.
+* Low-distraction presentation controls.
+* Read-aloud using browser accessibility capabilities.
+
+---
+
+## P2 — Future development
+
+* Concept maps.
+* Advanced visual explanations.
+* Vocabulary generation.
+* Comprehension checks.
+* Personalized learning profiles.
+* User accounts.
+* Saved assignment history.
+* Progress analytics.
+* Advanced time planning.
+
+---
+
+# 9. Features not supported as the primary problem
+
+The current participant responses do not provide enough evidence to make the following features the central MVP:
+
+* Concept maps.
+* Vocabulary lists.
+* Read-aloud.
+* Advanced visual learning.
+* Comprehension quizzes.
+* Detailed time estimation.
+
+These features may still be useful in the future, but they should not distract the team from the validated problem.
+
+---
+
+# 10. Recommended Mission Path output
+
+The first version of the API response should prioritize:
+
+```text
+Objective
+Simplified Requirements
+First Action
+Steps
+Completion Checklist
+```
+
+A possible structured response is:
+
+```json
+{
+  "objective": "Write a short report explaining the water cycle.",
+  "simplified_requirements": [
+    "Explain the four main stages.",
+    "Include one diagram.",
+    "Use at least two sources."
+  ],
+  "first_action": "Open a document and write the title: The Water Cycle.",
+  "steps": [
+    "Review the assignment instructions.",
+    "Find the four main stages of the water cycle.",
+    "Write one short section about each stage.",
+    "Add a diagram.",
+    "Add the sources.",
+    "Review the report."
+  ],
+  "checklist": [
+    "The four stages are explained.",
+    "A diagram is included.",
+    "Two sources are included.",
+    "The report has been reviewed."
+  ]
+}
+```
+
+---
+
+# 11. Final MVP decision
+
+NeuroOrbit AI will not attempt to solve every learning difficulty during the hackathon.
+
+The project will focus on this validated transformation:
+
+```text
+Long or confusing assignment
+              ↓
+Clear objective
+              ↓
+Simplified requirements
+              ↓
+One concrete first action
+              ↓
+Manageable sequence of steps
+              ↓
+Clear completion checklist
+```
+
+This decision is based on the repeated experiences reported by Participants A, B, C, and D.
+
+The MVP is designed around the shared pattern found in the research, rather than creating a separate product for every participant.

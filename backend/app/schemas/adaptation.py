@@ -1,25 +1,23 @@
-from pydantic import BaseModel
 from typing import List
+
+from pydantic import BaseModel
 
 
 class LearningPreferences(BaseModel):
-    fewer_words: bool
-    smaller_steps: bool
-    visual_explanation: bool
-    more_examples: bool
-    preserve_full_detail: bool
+    fewer_words: bool = False
+    smaller_steps: bool = False
+    more_examples: bool = False
+    visual_explanation: bool = False
 
 
 class AdaptationRequest(BaseModel):
-    assignment: str
+    lesson_text: str
     preferences: LearningPreferences
 
 
 class AdaptationResponse(BaseModel):
     objective: str
+    simplified_requirements: List[str]
     first_action: str
     steps: List[str]
-    estimated_time: List[str]
-    materials: List[str]
-    key_vocabulary: List[str]
     checklist: List[str]

@@ -1,13 +1,19 @@
+from typing import Literal
+
 from pydantic import BaseModel
-from typing import List
+
+from .mission import MissionPath
 
 
 class RefinementRequest(BaseModel):
-    current_steps: List[str]
-    feedback: str
+    current_path: MissionPath
+    refinement: Literal[
+        "smaller_first_step",
+        "fewer_words",
+        "show_example",
+        "explain_differently",
+    ]
 
 
-class RefinementResponse(BaseModel):
-    first_action: str
-    steps: List[str]
-    checklist: List[str]
+class RefinementResponse(MissionPath):
+    pass
