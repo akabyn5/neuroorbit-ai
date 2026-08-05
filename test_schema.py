@@ -3,14 +3,14 @@ from backend.app.schemas.adaptation import (
     LearningPreferences,
 )
 
+
 example = AdaptationRequest(
-    assignment="Explain Newton's Laws.",
+    lesson_text="Write a report explaining the water cycle.",
     preferences=LearningPreferences(
         fewer_words=True,
         smaller_steps=True,
+        more_examples=False,
         visual_explanation=False,
-        more_examples=True,
-        preserve_full_detail=False,
     ),
 )
 
