@@ -17,4 +17,4 @@ NeuroOrbit AI Accessibility Checklist
 
 You don't need every feature implemented tonight.
 
-You need the requirements clearly defined.
+You need the requirements clearly defined
