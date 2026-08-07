@@ -2,7 +2,10 @@ import { useState } from "react";
 import "./App.css";
 import AccessibilityControls from "./AccessibilityControls";
 
-// SAMPLE LESSONS (Task 10)
+// Ajusta esto según dónde corra el backend mock de José
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+
+// SAMPLE LESSONS (Task 10) - solo para rellenar el textarea rápido
 const sampleLessons = [
   {
     id: "sample1",
@@ -22,6 +25,7 @@ Describe the main factors involved and summarize the expected findings.`
 function App() {
   const [screen, setScreen] = useState(1);
   const [lessonText, setLessonText] = useState("");
+  const [selectedSample, setSelectedSample] = useState(null);
   const [preferences, setPreferences] = useState([]);
   const [refinement, setRefinement] = useState("");
 
@@ -29,6 +33,12 @@ function App() {
   const [fontSize, setFontSize] = useState(16);
   const [lineSpacing, setLineSpacing] = useState(1.5);
   const [lowDistraction, setLowDistraction] = useState(false);
+
+  // TASK 11 - MOCK BACKEND INTEGRATION
+  const [missionPath, setMissionPath] = useState(null);
+  const [doneSteps, setDoneSteps] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [fetchError, setFetchError] = useState(null);
 
   const options = [
     "Less words",
@@ -46,17 +56,6 @@ function App() {
     "Explain visually"
   ];
 
-  // PASOS DE LA MISSION PATH
-  const steps = [
-    { id: 1, text: "Read the lesson instructions.", done: true },
-    { id: 2, text: "Identify the four stages.", done: false },
-    { id: 3, text: "Write a short explanation.", done: false },
-    { id: 4, text: "Add examples or a diagram.", done: false }
-  ];
-
-  const completedSteps = steps.filter(s => s.done).length;
-  const progressPercent = Math.round((completedSteps / steps.length) * 100);
-
   const handlePreference = (option) => {
     if (preferences.includes(option)) {
       setPreferences(preferences.filter(item => item !== option));
@@ -64,6 +63,105 @@ function App() {
       setPreferences([...preferences, option]);
     }
   };
+
+  const handleLessonChange = (e) => {
+    setLessonText(e.target.value);
+    setSelectedSample(null);
+  };
+
+  const handleSampleClick = (sample) => {
+    setLessonText(sample.text);
+    setSelectedSample(sample.id);
+  };
+
+  // TASK 11 - Frontend -> POST /api/adapt -> FastAPI
+  const fetchMissionPath = async () => {
+    setIsLoading(true);
+    setFetchError(null);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/adapt`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          lesson_text: lessonText,
+
+          preferences: {
+            fewer_words: preferences.includes("Less words"),
+            smaller_steps: preferences.includes("Smaller steps"),
+            more_examples: preferences.includes("More examples"),
+            visual_explanation: preferences.includes("Visual explanation"),
+          },
+        }),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        console.error("FastAPI error:", error);
+
+        throw new Error(
+          `Backend respondió con estado ${response.status}`
+        );
+      }
+
+      const data = await response.json();
+
+      console.log("Respuesta del backend:", data);
+
+      setMissionPath(data);
+
+      setDoneSteps(
+        new Array((data.steps || []).length).fill(false)
+      );
+
+      setScreen(3);
+
+    } catch (err) {
+
+      console.error(err);
+
+      setFetchError(
+        err.message ||
+        "No se pudo conectar con el backend"
+      );
+
+    } finally {
+
+      setIsLoading(false);
+
+    }
+  };
+
+  const toggleStepDone = (index) => {
+    setDoneSteps(prev => prev.map((val, i) => (i === index ? !val : val)));
+  };
+
+  const steps = missionPath?.steps || [];
+  const completedSteps = doneSteps.filter(Boolean).length;
+  const progressPercent =
+    steps.length > 0 ? Math.round((completedSteps / steps.length) * 100) : 0;
+
+  // Checklist de verificación de la tarea 11
+  const qaChecklist = [
+    { label: "Objective", present: Boolean(missionPath?.objective) },
+    {
+      label: "Simplified Requirements",
+      present:
+        Array.isArray(missionPath?.simplified_requirements) &&
+        missionPath.simplified_requirements.length > 0
+    },
+    { label: "First Action", present: Boolean(missionPath?.first_action) },
+    {
+      label: "Steps",
+      present: Array.isArray(missionPath?.steps) && missionPath.steps.length > 0
+    },
+    {
+      label: "Checklist",
+      present: Array.isArray(missionPath?.checklist) && missionPath.checklist.length > 0
+    }
+  ];
 
   return (
     <div
@@ -94,25 +192,28 @@ function App() {
             <textarea
               placeholder="Paste your lesson text here..."
               value={lessonText}
-              onChange={(e) => setLessonText(e.target.value)}
+              onChange={handleLessonChange}
             />
 
-            {/* SAMPLE LESSONS - Task 10 */}
             <div className="sample-lessons">
               <p className="samples-label">Or try a sample lesson:</p>
               {sampleLessons.map(sample => (
                 <button
                   key={sample.id}
                   type="button"
-                  className="sample-button"
-                  onClick={() => setLessonText(sample.text)}
+                  className={
+                    selectedSample === sample.id
+                      ? "sample-button sample-button-active"
+                      : "sample-button"
+                  }
+                  onClick={() => handleSampleClick(sample)}
                 >
                   {sample.label}
                 </button>
               ))}
             </div>
 
-            <button onClick={() => setScreen(2)}>
+            <button onClick={() => setScreen(2)} disabled={!lessonText.trim()}>
               Build My Mission Path
             </button>
           </>
@@ -133,17 +234,39 @@ function App() {
                 </label>
               ))}
             </div>
-            <button onClick={() => setScreen(3)}>
-              Create My Mission Path
+
+            {fetchError && (
+              <div className="error-box">
+                <p>⚠ {fetchError}</p>
+                <button onClick={fetchMissionPath}>Try again</button>
+              </div>
+            )}
+
+            <button onClick={fetchMissionPath} disabled={isLoading}>
+              {isLoading ? "Loading..." : "Create My Mission Path"}
             </button>
           </>
         )}
 
-        {screen === 3 && (
+        {screen === 3 && missionPath && (
           <>
             <h1>Mission Path</h1>
 
-            {/* BARRA DE PROGRESO */}
+            {/* PANEL DE VERIFICACIÓN - Task 11 */}
+            <details className="qa-checklist">
+              <summary>QA: verify backend fields</summary>
+              <ul>
+                {qaChecklist.map(item => (
+                  <li
+                    key={item.label}
+                    className={item.present ? "qa-ok" : "qa-missing"}
+                  >
+                    {item.present ? "✓" : "✗"} {item.label}
+                  </li>
+                ))}
+              </ul>
+            </details>
+
             <div
               className="progress"
               role="progressbar"
@@ -163,21 +286,44 @@ function App() {
 
             <section className="mission-card">
               <h3>🎯 OBJECTIVE</h3>
-              <p>Understand how the water cycle works and explain its main stages.</p>
+              <p>{missionPath.objective || "—"}</p>
+            </section>
+
+            <section className="mission-card">
+              <h3>📋 SIMPLIFIED REQUIREMENTS</h3>
+              <ul className="requirements-list">
+                {(missionPath.simplified_requirements || []).map((req, i) => (
+                  <li key={i}>{req}</li>
+                ))}
+              </ul>
             </section>
 
             <section className="mission-card">
               <h3>🚀 FIRST ACTION</h3>
-              <p>Open the lesson and identify the four stages of the water cycle.</p>
+              <p>{missionPath.first_action || "—"}</p>
             </section>
 
             <section className="mission-card">
               <h3>STEPS</h3>
-              {steps.map(step => (
-                <p key={step.id}>
-                  {step.done ? "✓" : "○"} Step {step.id}: {step.text}
-                </p>
+              {steps.map((stepText, i) => (
+                <label key={i} className="step-item">
+                  <input
+                    type="checkbox"
+                    checked={doneSteps[i] || false}
+                    onChange={() => toggleStepDone(i)}
+                  />
+                  Step {i + 1}: {stepText}
+                </label>
               ))}
+            </section>
+
+            <section className="mission-card">
+              <h3>✅ CHECKLIST</h3>
+              <ul className="checklist-list">
+                {(missionPath.checklist || []).map((item, i) => (
+                  <li key={i}>✓ {item}</li>
+                ))}
+              </ul>
             </section>
 
             <button onClick={() => setScreen(4)}>

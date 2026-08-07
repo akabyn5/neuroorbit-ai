@@ -20,7 +20,7 @@ body {
   padding: 40px;
 }
 
-/* TITLES - escalan con --font-scale */
+/* TITLES */
 h1 {
   font-size: calc(42px * var(--font-scale, 1));
   color: #245B66;
@@ -66,7 +66,7 @@ textarea:focus {
   border-color: #78BFCB;
 }
 
-/* SAMPLE LESSONS - Task 10 */
+/* SAMPLE LESSONS */
 .sample-lessons {
   display: flex;
   flex-direction: column;
@@ -95,6 +95,11 @@ textarea:focus {
 .sample-button:hover {
   background: #EAF7F9;
   transform: none;
+}
+
+.sample-button-active {
+  background: #7BC8D4;
+  color: #163940;
 }
 
 /* BUTTONS */
@@ -163,6 +168,98 @@ input {
   border: 1px solid #C5E3E8;
   box-shadow: 0 8px 20px rgba(70,120,130,0.08);
   font-size: calc(17px * var(--font-scale, 1));
+}
+
+/* SIMPLIFIED REQUIREMENTS & CHECKLIST */
+.requirements-list,
+.checklist-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.requirements-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #EAF4F6;
+}
+
+.requirements-list li:last-child {
+  border-bottom: none;
+}
+
+.checklist-list li {
+  padding: 6px 0;
+  color: #2E7D5B;
+}
+
+/* STEPS AS CHECKABLE ITEMS - Task 11 */
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.step-item input {
+  width: 18px;
+  height: 18px;
+}
+
+/* QA CHECKLIST PANEL - Task 11 */
+.qa-checklist {
+  width: 80%;
+  max-width: 700px;
+  background: #FFFDF0;
+  border: 1px solid #E9DFAE;
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+  font-size: calc(14px * var(--font-scale, 1));
+}
+
+.qa-checklist summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #7A6A20;
+}
+
+.qa-checklist ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+}
+
+.qa-checklist li {
+  padding: 3px 0;
+}
+
+.qa-ok {
+  color: #2E7D5B;
+}
+
+.qa-missing {
+  color: #C0392B;
+  font-weight: bold;
+}
+
+/* ERROR BOX - Task 11 */
+.error-box {
+  width: 80%;
+  max-width: 600px;
+  background: #FDECEC;
+  border: 1px solid #F3B7B7;
+  border-radius: 14px;
+  padding: 15px 20px;
+  margin-top: 20px;
+  color: #A13636;
+  text-align: center;
+}
+
+.error-box button {
+  margin-top: 10px;
+  padding: 8px 20px;
+  font-size: calc(14px * var(--font-scale, 1));
 }
 
 /* PROGRESS BAR */
